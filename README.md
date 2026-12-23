@@ -119,8 +119,13 @@ git clone https://github.com/wan-huiyan/context-police.git ~/.claude/skills/cont
 
 **Claude Code plugin (marketplace):**
 
-```bash
+Run the two commands one at a time:
+
+```
 /plugin marketplace add wan-huiyan/context-police
+```
+
+```
 /plugin install context-police@wan-huiyan-context-police
 ```
 
@@ -180,6 +185,9 @@ Measured on a real 18-plugin install (2026-08-04): **12 skills over cap, 30 trig
 skill had lost all 11 triggers for an entire documented feature — `"budget mode"`, `"cheap review"`,
 `"token-efficient review"` and the rest — so a fully-documented feature couldn't be invoked by any of its own
 trigger phrases.
+
+[`publish-skill`](https://github.com/wan-huiyan/publish-skill) runs a copy of this check when you publish a
+skill. If you publish with it, you do not need a second setup here.
 
 > **Not a body-size check.** The body lazy-loads only when the skill fires; the description is resident every
 > turn. A 1,620-char description with a tiny body passes a body-size linter and fails here; the reverse also
@@ -327,6 +335,10 @@ This skill leans **cautious**, on purpose. The honest caveats:
 - **`"name-only"` is a no-op for any standalone skill the native budget has *already* collapsed to a bare name** (the least-used tail) — it only reclaims tokens for the most-used skills still showing a description; and `find-skills`/`search-skill` won't resurface your hidden local skills. Don't rely on either as a safety net.
 - **It can't read minds about *your* stack.** The denylist is a draft for *you* to review, not an auto-apply.
 - **Takes effect on restart** — the catalog is injected at session start.
+- **No command picks the lessons for you.** We tried one that scores each name and description. It wrongly
+  proposed fewer useful skills than a name-length rule (5% against 18%) but found less than half of the
+  lessons, and scored lower overall (0.75 against 0.86). It is not part of the plugin:
+  [the test and its result](proof/RESULTS.md).
 
 No overclaiming: the symptom fix (`skillOverrides`) is solid and reversible; the root-cause fix is **curation** (now measured *and* executed — 404 traps flipped), and the retrieval-hook idea that once looked like the answer is honestly reported as tested-and-dead.
 
