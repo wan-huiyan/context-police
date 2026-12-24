@@ -1,14 +1,11 @@
 # Changelog
 
-## 2026-12-24 (no version change)
-
-- This history moved here from the README.
-- The test of a command that proposed which skills to hide moved from `proof/` to [archive/hide-command-test/](archive/hide-command-test/). The result is unchanged: it did not pass.
-- CI no longer runs on a push to a branch other than `main`. A pull request now runs each test job once, not twice.
-
-## Versions
+## Version history
 
 - **v2.6.1** (2026-12-24) — The description checker read a value that starts on the line below `description:` as empty, so a skill written that way passed without being looked at. It is now read, and the quotes around a value that runs over several lines are no longer counted.
+  - This history moved here from the README.
+  - The test of a command that proposed which skills to hide moved from `proof/` to [archive/hide-command-test/](archive/hide-command-test/). The result is unchanged: it did not pass.
+  - CI no longer runs on a push to a branch other than `main`. A pull request now runs each test job once, not twice.
 - **v2.6.0** (2026-12-24) — `render_treatment_report.py --json-out <file>` also writes the recap as JSON, for hooks and CI. Contributed by [Caio Ribeiro](https://github.com/caioribeiroclw-pixel).
 - **v2.5.0** (2026-12-24) — Added [a page on telling a one-off lesson from a real skill](docs/lesson-or-skill.md). Removed the retrieval-hook pilot scripts (`scripts/pilot/`) and the working notes in `docs/workstream/`; [the test's figures are kept](docs/retrieval-test.md). If your `settings.json` runs the pilot's `hook.py`, remove those entries: the file is no longer installed. Shortened the description-cap section of this README; the script is unchanged.
 - **v2.4.0** — **The recap step was unreachable on a plugin install.** `SKILL.md` (and this README) told the agent to run `python3 ~/.claude/skills/context-police/scripts/render_treatment_report.py`. A `/plugin install` never creates that path — the script lands under `~/.claude/plugins/cache/<marketplace>/context-police/<version>/skills/context-police/scripts/` — so on the plugin install path the command just failed, and the usual "log it and continue" response means the recap silently does nothing while the run still reads clean. Both call sites now resolve across all three install roots (`$CLAUDE_PLUGIN_ROOT` → `~/.claude/skills/` → a version-ranked `find` over the plugin cache) and print `not found - tried <paths>` instead of a bare "not installed", which has already been misread by a human as proof a skill was absent. `CLAUDE_PLUGIN_ROOT` alone does not fix this: it is frequently unset in the shell a step runs in, and it points at the *calling* plugin's own root so it can never reach a sibling. The version is ranked on its **own path segment** (`awk '{print $(NF-4)}'`), not the whole path — the marketplace segment precedes the version, so a plain `sort -V` over full paths would let `aaa-mkt/2.5.0` lose to `zzz-mkt/1.0.0`. New `tests/plugin-path-resolution.test.mjs` extracts the resolver straight out of `SKILL.md` and runs it against a fixture cache, so a regression fails CI rather than being caught by eye.
