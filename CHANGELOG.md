@@ -4,6 +4,7 @@
 
 - This history moved here from the README.
 - The test of a command that proposed which skills to hide moved from `proof/` to [archive/hide-command-test/](archive/hide-command-test/). The result is unchanged: it did not pass.
+- CI no longer runs on a push to a branch other than `main`. A pull request now runs each test job once, not twice.
 
 ## Versions
 
