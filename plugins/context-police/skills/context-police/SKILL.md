@@ -17,8 +17,8 @@ description: |
   `disable-model-invocation` DUAL-ROLE footgun — also the correct setting for a user slash-command, so a
   "name-invoked → restore" audit is a false-positive machine.
 author: Claude Code
-version: 2.4.0
-date: 2026-06-17
+version: 2.5.0
+date: 2026-12-24
 ---
 
 # context-police — skills-catalog audit, curation & measurement in agent harnesses
@@ -401,6 +401,6 @@ The S6–S13 arc, much of it now overtaken by native budgets:
   name-recognition) was never delivered for no-signal traps anyway.
 - **Don't clobber a relevance-curated `skillOverrides` when adding the global flip** — they hide DIFFERENT things
   (relevance per-project vs traps everywhere). Surgical: `new_off = old_off − globally-flipped-traps − rescued-procedures`.
-- Reference impl: `scripts/pilot/` (BM25/recall + `phase8_embeddings_probe.py`), `scripts/apply_disable_model_invocation.py`
-  (idempotent `--dry-run`/`--apply`/`--revert`), `scripts/render_treatment_report.py`. Corpus inputs
-  (`lesson-index.jsonl`, `intent-labels.json`) regenerate per `scripts/pilot/README.md`.
+- Reference impl: `scripts/apply_disable_model_invocation.py` (idempotent `--dry-run`/`--apply`/`--revert`) and
+  `scripts/render_treatment_report.py`. The retrieval pilot scripts were removed in v2.5.0; the test's figures are in
+  https://github.com/wan-huiyan/context-police/blob/main/docs/retrieval-test.md
