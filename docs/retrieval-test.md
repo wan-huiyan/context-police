@@ -26,6 +26,6 @@ making it stricter lost the right lessons faster than it cut the noise. The auth
 - One person's catalog. Yours may differ.
 
 The scripts were removed in version 2.5.0. They can still be read at
-[commit d564715](https://github.com/wan-huiyan/context-police/tree/d564715/scripts/pilot).
+[commit 84dc7a9](https://github.com/wan-huiyan/context-police/tree/84dc7a9/scripts/pilot).
 If you added the pilot's `hook.py` to your `settings.json`, remove those entries: the file is no
 longer installed.
