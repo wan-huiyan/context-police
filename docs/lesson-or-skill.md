@@ -61,6 +61,6 @@ command on its own while you keep `/name`. Do not remove the line because the sk
 - Have the list checked again by raters who do not see the first answers and who read the whole
   file. Hide a skill only when at least 2 of 3 agree.
 - Do not expect a script to choose for you. We tried one and it
-  [did not pass its test](../proof/RESULTS.md).
+  [did not pass its test](../archive/hide-command-test/RESULTS.md).
 - Do not count on a search hook to bring hidden lessons back. [It was tested](retrieval-test.md)
   and could not.
