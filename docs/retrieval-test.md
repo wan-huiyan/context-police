@@ -14,7 +14,7 @@ skills.
 
 The moments where a lesson was really needed were about 0.11% of all the moments the hook could
 fire (105 of 93,176). A hook that fires almost every time is therefore almost all noise, and
-making it stricter lost the right lessons faster than it cut the noise. The hook was removed.
+making it stricter lost the right lessons faster than it cut the noise. The author removed the hook.
 
 ## What these numbers are worth
 
