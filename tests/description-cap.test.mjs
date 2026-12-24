@@ -242,3 +242,29 @@ test('the wrap scan stops at the end of the block body', () => {
     assert.equal(run([dir]).status, 0, 'a hyphen outside the description must be ignored');
   } finally { cleanup(); }
 });
+
+test('a value that starts on the line below its key is read, not counted as empty', () => {
+  // `description:` then an indented (often quoted) string is valid YAML. Reading it as
+  // empty made the gate pass a description it had never looked at.
+  const long = 'x'.repeat(CAP);
+  for (const fm of [
+    `name: below\ndescription:\n  "Use when asked to 'solve this'.\n  ${long} \\"late\\""`,
+    `name: below\ndescription:\n  Use when asked to solve this.\n  ${long}`,
+  ]) {
+    const { dir, cleanup } = withSkill(fm);
+    try {
+      const r = run([dir, '--json']);
+      const [skill] = JSON.parse(r.stdout).skills;
+      assert.ok(skill.desc_chars > CAP, `read only ${skill.desc_chars} characters`);
+      assert.equal(r.status, 1);
+    } finally { cleanup(); }
+  }
+});
+
+test('quotes around a value that runs over several lines are not counted', () => {
+  const { dir, cleanup } = withSkill('name: q\ndescription:\n  "one two\n  three"');
+  try {
+    const [skill] = JSON.parse(run([dir, '--json']).stdout).skills;
+    assert.equal(skill.desc_chars, 'one two three'.length);
+  } finally { cleanup(); }
+});

@@ -174,23 +174,27 @@ def _scalar(fm: str, key: str) -> str:
         joined = " ".join(p for p in body if p)
         return re.sub(r"\s+", " ", joined).strip()
 
-    if not head:
-        return ""
-
-    # Quoted scalar -- strip the matching pair only.
-    if len(head) >= 2 and head[0] == head[-1] and head[0] in ("'", '"'):
-        head = head[1:-1]
-
-    # Plain multi-line scalar: continuation lines are indented.
-    tail = []
+    # Plain or quoted scalar. Indented lines continue it, and it may start on the line
+    # below the key; reading that as empty would pass a description nobody looked at.
+    parts = [head] if head else []
+    quoted = head[:1] in ("'", '"')
     for line in fm[m.end():].splitlines()[1:]:
-        if not line.strip() or not line[:1].isspace():
-            break
-        tail.append(line.strip())
-    if tail:
-        head = head + " " + " ".join(tail)
+        if line.strip() and not line[:1].isspace():
+            break                          # dedented -> next key
+        if not line.strip():
+            if parts and not quoted:
+                break
+            continue
+        if not parts:
+            quoted = line.strip()[:1] in ("'", '"')
+        parts.append(line.strip())
+    value = " ".join(parts)
 
-    return re.sub(r"\s+", " ", head).strip()
+    # Strip the matching pair of quotes only, after the lines are joined.
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+        value = value[1:-1]
+
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def extract_triggers(text: str) -> list[str]:
