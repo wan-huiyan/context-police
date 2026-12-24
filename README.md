@@ -169,6 +169,7 @@ The "Without" column isn't a strawman — `enabledPlugins` per-project and bulk-
 [publish-skill has the same check](https://github.com/wan-huiyan/publish-skill/blob/main/plugins/publish-skill/scripts/check_skill_descriptions.py)
 and runs it when you publish a skill. The steps for trimming a long description safely are in
 [SKILL.md](SKILL.md).
+How often descriptions are cut in popular public skill repos: [measured in publish-skill](https://github.com/wan-huiyan/publish-skill/blob/main/docs/proof/listing-limit.md).
 
 The script is still here if you call it from CI:
 
