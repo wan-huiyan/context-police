@@ -28,7 +28,7 @@
   <!-- twinkly stars -->
   <g fill="#b06bff" opacity="0.8">
     <rect x="40" y="28" width="4" height="4"/><rect x="510" y="40" width="4" height="4"/>
-    <rect x="300" y="22" width="4" height="4"/><rect x="470" y="150" width="4" height="4"/>
+    <rect x="300" y="22" width="4" height="4"/><rect x="470" y="176" width="4" height="4"/>
   </g>
   <g fill="#46e8c8" opacity="0.7">
     <rect x="80" y="160" width="4" height="4"/><rect x="350" y="170" width="4" height="4"/><rect x="525" y="100" width="4" height="4"/>
@@ -87,7 +87,7 @@
   <text x="180" y="158" font-size="13" fill="#a991c9" letter-spacing="0.5">patrolling the skills-catalog token budget</text>
 
   <!-- coin tally in the corner -->
-  <g transform="translate(498,150)">
+  <g transform="translate(474,112)">
     <rect x="0" y="0" width="10" height="10" rx="5" fill="url(#badge)"/>
     <rect x="3" y="3" width="4" height="4" fill="#160c28"/>
     <text x="16" y="9" font-size="11" fill="#ffce4a" font-weight="700">−48%</text>

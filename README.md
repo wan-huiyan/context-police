@@ -1,28 +1,22 @@
-# 🚓 context-police
-
-**Start here:** [is it a one-off lesson or a real skill?](docs/lesson-or-skill.md) One page with the questions to ask, examples, and what to do with each.
-
-> A Claude Code skill that **audits and curates your skills catalog** — decide *what* belongs in the always-on catalog (real skills) and what doesn't (episodic lessons), apply the cut safely and reversibly, and **measure the result** with an interactive HTML recap. Claude Code now provides the trimming levers natively; this skill is the methodology for using them well.
-
-[![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/context-police)](https://github.com/wan-huiyan/context-police/releases)
-[![license](https://img.shields.io/github/license/wan-huiyan/context-police)](LICENSE)
-[![last commit](https://img.shields.io/github/last-commit/wan-huiyan/context-police)](https://github.com/wan-huiyan/context-police/commits)
-[![python](https://img.shields.io/badge/python-3.8+-yellow)](https://www.python.org/)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
+<h1 align="center"><img src="docs/readme/banner.svg" width="100%" alt="context-police"/></h1>
 
 <p align="center">
-  <img src="docs/context-police-banner.svg" alt="context-police — patrolling the skills-catalog token budget" width="640"/>
+  <img src="docs/readme/how-it-works.svg" width="720" alt="A small film. A robot, Claude, faces a cart piled with eight skills: order-tests, bagpipe-tuning, tide-tables, release-notes, cheese-curves, router-upgrade, beehive-log and kite-winds. A bar shows 925 skills, about 248 thousand tokens, far over a budget of 1 percent, and the robot gets dizzy. A police car arrives with its lights on and a shiba in a police cap says: Pull over! It keeps three skills for a bakery app and moves the other five off the list, still on disk. Last, a report lists each skill as on or off, with the reason."/>
+  <br/><sub>A drawn story. The 925 skills are <a href="#-what-it-is">one real setup</a>, counted with every description in full; Claude Code trims the list to its budget by itself. The bakery is made up.</sub>
 </p>
 
-```
-   ╔═══════════════════════════════════════════════╗
-   ║  🚓  C O N T E X T   P O L I C E   🚨          ║
-   ║  ▛▀▀▀▜  pull over — that catalog's over budget ║
-   ║  ▙▄☆▄▟  -48%  🪙 saved/turn · ×N on fan-out    ║
-   ╚═══════════════════════════════════════════════╝
-```
+<p align="center">
+  <a href="https://github.com/wan-huiyan/context-police/releases"><img src="https://img.shields.io/github/v/release/wan-huiyan/context-police" alt="GitHub release"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/context-police" alt="license"/></a>
+  <a href="https://github.com/wan-huiyan/context-police/commits"><img src="https://img.shields.io/github/last-commit/wan-huiyan/context-police" alt="last commit"/></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.8+-yellow" alt="Python 3.8 or newer"/></a>
+  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-skill-orange" alt="Claude Code skill"/></a>
+</p>
 
----
+> **Got hundreds of Claude Code skills? Decide which ones belong in the always-loaded list, hide the rest without deleting anything, and see what it
+> saved.** Claude Code now has the levers for this built in; the skill is the method for using them well.
+
+**Start here:** [is it a one-off lesson or a real skill?](docs/lesson-or-skill.md) One page with the questions to ask, examples, and what to do with each.
 
 ## 🪙 What it is
 
@@ -38,8 +32,6 @@ The bill (measured on a real ~925-skill catalog): **~248k tokens** of skill desc
 4. 🧠 **Fix the root cause** — recognize that most of the bloat is *episodic lessons mis-stored as force-loaded skills*, then **curate them out of the always-on catalog** with `disable-model-invocation` (triaged by *description intent*, not name shape). A tempting alternative — surfacing the hidden lessons via an on-demand **retrieval hook** instead of force-loading — was tested to ground and **killed** (a base-rate wall: precision-when-firing was at most 0.31% with keywords and about 0.4% at best with embeddings; [the figures](docs/retrieval-test.md)). The curation flip pays regardless; the hook does not.
 
 It's **allow-by-default** the whole way down: a skill is only ever hidden when it's clearly irrelevant to your current work, and every move is reversible.
-
----
 
 ## 🆕 Claude Code now does part of this natively (as of v2.1.105)
 
@@ -58,8 +50,6 @@ So `/doctor` now tells you something like *"563 skill descriptions will be dropp
 
 The native budget makes context-police **more** useful, not less: `/doctor` is now the canonical readout for the cost this skill was built to measure, and the skill tells you which lever actually helps versus the one that backfires.
 
----
-
 ## 🌐 Works across harnesses (the problem is portable, the levers differ)
 
 The catalog-bloat **problem** and the curation **methodology** aren't Claude-specific — the [Agent Skills open standard](https://agentskills.io) (`SKILL.md`) is shared by Claude Code, Cursor, Codex, Copilot CLI, and Gemini CLI. The always-on *listing* of skill names+descriptions scales with N on all of them; what differs is whether the harness has a **native budget** to bound it (researched 2026-06-17):
@@ -74,7 +64,7 @@ The catalog-bloat **problem** and the curation **methodology** aren't Claude-spe
 
 **So:** on Claude Code and Codex the budget bounds the cost automatically; on **Cursor, Copilot CLI, and Gemini CLI there's no documented budget — context-police's manual curation is still the live answer.** And `disable-model-invocation` is part of the standard, so it works **verbatim on Cursor and Copilot CLI**, not only Claude Code. See the skill's *"Porting to another harness"* section for the recipe.
 
----
+<img src="docs/readme/patrol.svg" width="100%" alt=""/>
 
 ## 🕹️ Quick Start
 
@@ -109,8 +99,6 @@ The lever is a plain map in your **project's** `.claude/settings.json`:
 
 `"off"` drops the skill from the model-invocable catalog (reclaims its tokens) — the `SKILL.md` is untouched and still `/name`-invocable. Set it back to `"on"` (or delete the entry) to undo. **Takes effect on the next Claude Code restart.**
 
----
-
 ## 📦 Installation
 
 **Git clone (always works):**
@@ -133,7 +121,7 @@ Run the two commands one at a time:
 
 Either way, restart Claude Code so the skill is picked up.
 
----
+<img src="docs/readme/patrol.svg" width="100%" alt=""/>
 
 ## ✨ Without vs With
 
@@ -147,8 +135,6 @@ Either way, restart Claude Code so the skill is picked up.
 
 The "Without" column isn't a strawman — `enabledPlugins` per-project and bulk-deleting really are the obvious-but-wrong moves; this skill documents *why* and what to do instead.
 
----
-
 ## 🛠️ What you get
 
 - **The verified levers, with the gotchas spelled out:**
@@ -159,8 +145,6 @@ The "Without" column isn't a strawman — `enabledPlugins` per-project and bulk-
 - **A description-cap check** (`scripts/check_skill_descriptions.py`). See below.
 - **An interactive HTML recap** (`scripts/render_treatment_report.py`) — arcade-styled, self-contained, opens from `file://`, with clickable tiles → a searchable explorer of every skill by decision (off / on / kept / added / override + reason).
 - **The durable root-cause analysis** — why the bloat is a knowledge base in the wrong substrate, the *two distinct strategies* that follow (curation vs retrieval-hook-replacement), and the measured reason only one of them works.
-
----
 
 ## 🚧 The description-cap gate
 
@@ -179,9 +163,13 @@ The script is still here if you call it from CI:
 
 Exit `0` clean · `1` over cap or broken by line-wrap · `2` bad path.
 
----
-
 ## 📊 The interactive recap
+
+<p align="center">
+  <img src="docs/readme/recap.gif" width="760" alt="The report the skill makes, for a made-up bakery app: 25 skills, 15 turned off, 10 kept on. A click on Turned off lists them by name. A click on Added off shows two with the reason, such as: one incident, fixed in March, a note, not a skill. A click on Pulled back on shows two that reviewers kept."/>
+  <br/><sub>The report it makes: what was hidden, what stayed, and why. The app and its 25 skills are made up.</sub>
+</p>
+
 
 After you apply a treatment, render a clickable HTML report of exactly what happened:
 
@@ -215,7 +203,7 @@ fi
 
 The JSON receipt mirrors the HTML recap with `schema_version`, token estimates, off/on counts, decision lists, and privacy flags. That gives automation a stable artifact to attach to CI logs or agent handoffs without scraping the HTML report.
 
----
+<img src="docs/readme/patrol.svg" width="100%" alt=""/>
 
 ## 🧠 The durable fix (two strategies — keep them separate)
 
@@ -227,7 +215,7 @@ The JSON receipt mirrors the HTML recap with `schema_version`, token estimates, 
 
 Don't sell *"the hook makes it safe to hide traps"* — that claim is false. Hiding traps is a curation cost/benefit call decided on **catalog-cost** grounds, not a recall gain.
 
----
+<img src="docs/readme/patrol.svg" width="100%" alt=""/>
 
 ## ⚖️ Limitations & honesty
 
@@ -246,8 +234,6 @@ This skill leans **cautious**, on purpose. The honest caveats:
   [the test and its result](archive/hide-command-test/RESULTS.md).
 
 No overclaiming: the symptom fix (`skillOverrides`) is solid and reversible; the root-cause fix is **curation** (now measured *and* executed — 404 traps flipped), and the retrieval-hook idea that once looked like the answer is honestly reported as tested-and-dead.
-
----
 
 ## 🔧 Dependencies
 
@@ -280,7 +266,7 @@ CI (`npm test`, zero-dependency `node --test`) fails if the copies drift or the 
 - Tradeoffs (unmeasured global-hide premise, the tested-and-killed retrieval hook) are stated up front, not buried.
 </details>
 
----
+<img src="docs/readme/patrol.svg" width="100%" alt=""/>
 
 ## 🧰 Related tools
 
@@ -288,24 +274,21 @@ CI (`npm test`, zero-dependency `node --test`) fails if the copies drift or the 
 - **[memory-hygiene](https://github.com/wan-huiyan/memory-hygiene)** — the right **substrate for the episodic lessons** this tool evicts from the always-on catalog.
 - **[claude-ecosystem-hygiene](https://github.com/wan-huiyan/claude-ecosystem-hygiene)** — the **bundle** that distributes context-police alongside its sibling hygiene tools.
 
----
-
 ## 🤝 Related skills
 
 - **`concurrent-session-curating-shared-global-dir`** — the shared `~/.claude/skills/` dir grows *live* across parallel sessions.
 - **`claude-code-subagent-agenttype-overrides-session-model`** — a different subagent-context gotcha (a workflow `agentType` silently pins a cheap model).
 - **[claudeception](https://claude.com/claude-code)** — the skill-minting loop that *causes* the bloat in the first place (this skill is its cleanup crew).
 
----
-
 ## 📜 History
 
 See [CHANGELOG.md](CHANGELOG.md).
-
----
 
 ## 📄 License
 
 [MIT](LICENSE) © Huiyan Wan
 
-<sub>Built with 🪙 and a tiny pixel siren. Meow meow ~^.^~</sub>
+<p align="center">
+  <img src="docs/context-police-banner.svg" width="420" alt="The first context-police banner, in pixel art: a patrol car with a siren under a night sky"/>
+  <br/><sub>Built with 🪙 and a tiny pixel siren. Meow meow ~^.^~</sub>
+</p>
