@@ -38,3 +38,11 @@ test('without --json-out only the HTML is written', () => {
   assert.equal(existsSync(join(dir, 'r.json')), false);
   rmSync(dir, { recursive: true });
 });
+
+test('the Before and After bars both count skills that are on', () => {
+  const dir = run();
+  const html = readFileSync(join(dir, 'r.html'), 'utf8');
+  assert.match(html, /data-f="all"><\/div><\/div><div class="amt">3 on<\/div>/);
+  assert.match(html, /style="width:67%" data-f="on"><\/div><\/div><div class="amt">2 on<\/div>/);
+  rmSync(dir, { recursive: true });
+});
