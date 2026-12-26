@@ -2,6 +2,7 @@
 
 ## Version history
 
+- **v2.6.2** (2026-12-26) — In the HTML recap, the "After" bar showed how many skills were turned off, under a "Before" bar that showed how many were on. Both now count skills that are on, so the second bar is the shorter one, and clicking it lists what stays loaded.
 - **v2.6.1** (2026-12-24) — The description checker read a value that starts on the line below `description:` as empty, so a skill written that way passed without being looked at. It is now read, and the quotes around a value that runs over several lines are no longer counted.
   - This history moved here from the README.
   - The test of a command that proposed which skills to hide moved from `proof/` to [archive/hide-command-test/](archive/hide-command-test/). The result is unchanged: it did not pass.

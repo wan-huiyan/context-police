@@ -124,7 +124,7 @@ def build(args):
     html = html.replace("__PCT__", str(pct))
     html = html.replace("__FULLTOK__", f"{full_tok/1000:.1f}")
     html = html.replace("__SAVEDTOK__", f"{off_tok/1000:.1f}")
-    html = html.replace("__OFFPCTWIDTH__", str(min(pct, 100)))
+    html = html.replace("__ONPCTWIDTH__", str(max(1, 100 - pct) if on else 0))
     html = html.replace("__PANEL__", panel_html)
     html = html.replace("__DATA__", json.dumps(payload, separators=(",", ":")))
 
@@ -223,7 +223,7 @@ TEMPLATE = r"""<!doctype html>
     <h2>📊 Before vs After <span class="hint">tap a bar →</span></h2>
     <p class="lead">Allow-by-default: a skill is hidden only if clearly irrelevant to this project.</p>
     <div class="bar-row"><div class="lab">Before</div><div class="track"><div class="fill full" style="width:100%" data-f="all"></div></div><div class="amt">__TOTAL__ on</div></div>
-    <div class="bar-row"><div class="lab"><b>After</b></div><div class="track"><div class="fill s2" style="width:__OFFPCTWIDTH__%" data-f="off"></div></div><div class="amt">__OFF__ off</div></div>
+    <div class="bar-row"><div class="lab"><b>After</b></div><div class="track"><div class="fill s2" style="width:__ONPCTWIDTH__%" data-f="on"></div></div><div class="amt">__ON__ on</div></div>
   </section>
 __PANEL__
   <section id="explorer">
