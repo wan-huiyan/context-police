@@ -272,7 +272,7 @@ CI (`npm test`, zero-dependency `node --test`) fails if the copies drift or the 
 
 - **[token-torch](https://github.com/wan-huiyan/token-torch)** — shows what each merged pull request cost, worked out from your session logs.
 - **[memory-hygiene](https://github.com/wan-huiyan/memory-hygiene)** — the right **substrate for the episodic lessons** this tool evicts from the always-on catalog.
-- **[claude-ecosystem-hygiene](https://github.com/wan-huiyan/claude-ecosystem-hygiene)** — the **bundle** that distributes context-police alongside its sibling hygiene tools.
+- **[claude-ecosystem-hygiene](https://github.com/wan-huiyan/claude-ecosystem-hygiene)** — an earlier bundle of related tools (archived).
 
 ## 🤝 Related skills
 

@@ -124,7 +124,7 @@ def build(args):
     html = html.replace("__PCT__", str(pct))
     html = html.replace("__FULLTOK__", f"{full_tok/1000:.1f}")
     html = html.replace("__SAVEDTOK__", f"{off_tok/1000:.1f}")
-    html = html.replace("__ONPCTWIDTH__", str(100 - min(pct, 100)))
+    html = html.replace("__ONPCTWIDTH__", str(max(1, 100 - pct) if on else 0))
     html = html.replace("__PANEL__", panel_html)
     html = html.replace("__DATA__", json.dumps(payload, separators=(",", ":")))
 
