@@ -1,8 +1,8 @@
-<h1 align="center"><img src="docs/context-police-banner.svg" width="560" alt="context-police: patrolling the skills-catalog token budget"/></h1>
+<h1 align="center"><img src="docs/readme/banner.svg" width="100%" alt="context-police"/></h1>
 
 <p align="center">
-  <img src="docs/readme/recap.gif" width="680" alt="The report the skill makes, for a made-up bakery app: 25 skills, 15 turned off, 10 kept on. A click on Turned off lists them by name. A click on Added off shows two with the reason, such as: one incident, fixed in March, a note, not a skill. A click on Pulled back on shows two that reviewers kept."/>
-  <br/><sub>The report it makes: what was hidden, what stayed, and why. The app and its 25 skills are made up.</sub>
+  <img src="docs/readme/how-it-works.svg" width="720" alt="A small film. A robot, Claude, faces a cart piled with eight skills: order-tests, bagpipe-tuning, tide-tables, release-notes, cheese-curves, router-upgrade, beehive-log and kite-winds. A bar shows 925 skills, about 248 thousand tokens, far over a budget of 1 percent, and the robot gets dizzy. A police car arrives with its lights on and a shiba in a police cap says: Pull over! It keeps three skills for a bakery app and moves the other five off the list, still on disk. Last, a report lists each skill as on or off, with the reason."/>
+  <br/><sub>A drawn story. The 925 skills are <a href="#-what-it-is">one real setup</a>, counted with every description in full; Claude Code trims the list to its budget by itself. The bakery is made up.</sub>
 </p>
 
 <p align="center">
@@ -165,6 +165,12 @@ Exit `0` clean · `1` over cap or broken by line-wrap · `2` bad path.
 
 ## 📊 The interactive recap
 
+<p align="center">
+  <img src="docs/readme/recap.gif" width="760" alt="The report the skill makes, for a made-up bakery app: 25 skills, 15 turned off, 10 kept on. A click on Turned off lists them by name. A click on Added off shows two with the reason, such as: one incident, fixed in March, a note, not a skill. A click on Pulled back on shows two that reviewers kept."/>
+  <br/><sub>The report it makes: what was hidden, what stayed, and why. The app and its 25 skills are made up.</sub>
+</p>
+
+
 After you apply a treatment, render a clickable HTML report of exactly what happened:
 
 ```bash
@@ -282,4 +288,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 [MIT](LICENSE) © Huiyan Wan
 
-<sub>Built with 🪙 and a tiny pixel siren. Meow meow ~^.^~</sub>
+<p align="center">
+  <img src="docs/context-police-banner.svg" width="420" alt="The first context-police banner, in pixel art: a patrol car with a siren under a night sky"/>
+  <br/><sub>Built with 🪙 and a tiny pixel siren. Meow meow ~^.^~</sub>
+</p>
